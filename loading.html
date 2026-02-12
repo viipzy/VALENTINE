@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Sending Hug</title>
+
+<style>
+body{
+  margin:0;
+  height:100vh;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  background:#ffe6f2;
+  font-family:Poppins,sans-serif;
+}
+
+.card{
+  background:white;
+  padding:40px;
+  border-radius:25px;
+  text-align:center;
+}
+
+.progress{
+  width:100%;
+  height:12px;
+  background:#eee;
+  border-radius:20px;
+  overflow:hidden;
+  margin:20px 0;
+}
+
+.bar{
+  height:100%;
+  width:0%;
+  background:#ff2e93;
+}
+</style>
+</head>
+
+<body>
+
+<div class="card">
+  <h1>Sending Hug...</h1>
+  <div class="progress">
+    <div class="bar" id="bar"></div>
+  </div>
+  <span id="percent">0%</span>
+</div>
+
+<script>
+let percent=0;
+const bar=document.getElementById("bar");
+const text=document.getElementById("percent");
+
+const interval=setInterval(()=>{
+ percent++;
+ bar.style.width=percent+"%";
+ text.innerText=percent+"%";
+
+ if(percent>=100){
+  clearInterval(interval);
+  setTimeout(()=>location.href="hug.html",500);
+ }
+},30);
+</script>
+
+</body>
+</html>

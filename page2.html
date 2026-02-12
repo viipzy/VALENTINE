@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Before I Ask</title>
+
+<style>
+body{
+  margin:0;
+  height:100vh;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  background:linear-gradient(-45deg,#ffe6f2,#fff,#ffd6eb,#fff);
+  background-size:400% 400%;
+  animation:gradient 12s ease infinite;
+  font-family:Poppins,sans-serif;
+}
+
+@keyframes gradient{
+  0%{background-position:0% 50%;}
+  50%{background-position:100% 50%;}
+  100%{background-position:0% 50%;}
+}
+
+.card{
+  background:rgba(255,255,255,0.6);
+  backdrop-filter:blur(20px);
+  padding:40px;
+  border-radius:25px;
+  text-align:center;
+  box-shadow:0 20px 40px rgba(0,0,0,0.1);
+  animation:fadeIn 0.8s ease;
+}
+
+@keyframes fadeIn{
+  from{opacity:0;transform:translateY(20px);}
+  to{opacity:1;transform:translateY(0);}
+}
+
+button{
+  margin-top:20px;
+  padding:12px 24px;
+  border-radius:40px;
+  border:none;
+  background:#ff2e93;
+  color:white;
+  cursor:pointer;
+}
+</style>
+</head>
+
+<body>
+
+<audio id="bgMusic" loop>
+<source src="assets/music.mp3" type="audio/mpeg">
+</audio>
+
+<div class="card">
+  <div>🤍 💛</div>
+  <h1>Before I ask something...</h1>
+  <p>There are a few things I want you to remember.</p>
+  <button onclick="location.href='memory1.html'">Next</button>
+</div>
+
+<script>
+window.addEventListener("click",()=>{
+ const music=document.getElementById("bgMusic");
+ if(music.paused){
+   music.volume=0.4;
+   music.play().catch(()=>{});
+ }
+});
+</script>
+
+</body>
+</html>

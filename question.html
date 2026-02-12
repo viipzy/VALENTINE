@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Be My Valentine</title>
+
+<script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+
+<style>
+body{
+  margin:0;
+  height:100vh;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  background:linear-gradient(-45deg,#ffe6f2,#fff,#ffd6eb,#fff);
+  background-size:400% 400%;
+  animation:gradient 12s ease infinite;
+  font-family:Poppins,sans-serif;
+}
+
+.card{
+  background:rgba(255,255,255,0.6);
+  backdrop-filter:blur(20px);
+  padding:40px;
+  border-radius:25px;
+  text-align:center;
+}
+
+button{
+  margin:10px;
+  padding:12px 24px;
+  border-radius:40px;
+  border:none;
+  cursor:pointer;
+}
+
+.primary{
+  background:#ff2e93;
+  color:white;
+}
+
+.outline{
+  background:transparent;
+  border:2px solid #ff2e93;
+  color:#ff2e93;
+}
+</style>
+</head>
+
+<body>
+
+<audio id="bgMusic" loop>
+<source src="assets/music.mp3" type="audio/mpeg">
+</audio>
+
+<div class="card">
+  <h1>Will you be my Valentine?</h1>
+  <p>Everything is better when I'm with you.</p>
+
+  <button class="primary" onclick="celebrateYes()">🤍 Yes, I'd love to</button>
+  <button class="outline" onclick="location.href='loading.html'">
+    I need a hug first
+  </button>
+</div>
+
+<script>
+window.addEventListener("click",()=>{
+ const music=document.getElementById("bgMusic");
+ if(music.paused){
+   music.volume=0.4;
+   music.play().catch(()=>{});
+ }
+});
+
+function celebrateYes(){
+ const duration=2000;
+ const end=Date.now()+duration;
+
+ const interval=setInterval(()=>{
+  if(Date.now()>end){
+   clearInterval(interval);
+   location.href="surprise.html";
+  }
+
+  confetti({
+   particleCount:5,
+   spread:120,
+   origin:{y:0.6}
+  });
+
+ },100);
+}
+</script>
+
+</body>
+</html>

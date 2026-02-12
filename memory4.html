@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Memory</title>
+
+<style>
+body{
+  margin:0;
+  height:100vh;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  background:linear-gradient(-45deg,#ffe6f2,#fff,#ffd6eb,#fff);
+  background-size:400% 400%;
+  animation:gradient 12s ease infinite;
+  font-family:Poppins,sans-serif;
+}
+
+.card{
+  background:rgba(255,255,255,0.6);
+  backdrop-filter:blur(20px);
+  padding:30px;
+  border-radius:25px;
+  width:90%;
+  max-width:400px;
+  text-align:center;
+}
+
+.image-stack{
+  position:relative;
+  margin:20px 0;
+}
+
+.image-card{
+  width:50%;
+  height:200px;
+  border:4px dashed pink;
+  border-radius:15px;
+  background:#eee;
+  position:relative;
+  z-index:2;
+  background-image: url(/cache/moments.jpeg);
+  object-fit:fill;
+  background-position: center;
+  background-size: 100%;
+  background-repeat: no-repeat;
+  margin: auto;
+}
+
+.image-bg{
+  position:absolute;
+  width:50%;
+  height:200px;
+  background:pink;
+  top:12px;
+  left:27%;
+  border-radius:15px;
+  z-index:1;
+}
+
+.emoji-row span{
+  font-size:22px;
+  margin:0 5px;
+}
+
+.class3{
+  color:red;
+}
+
+button{
+  margin-top:20px;
+  padding:12px 24px;
+  border-radius:40px;
+  border:none;
+  background:#ff2e93;
+  color:white;
+}
+</style>
+</head>
+
+<body>
+
+<div class="card">
+  <h1>Moments We've Had Together</h1>
+
+  <div class="image-stack">
+    <div class="image-card"></div>
+    <div class="image-bg"></div>
+  </div>
+
+  <p>Times when we meet and everything felt magical.</p>
+
+  <div class="emoji-row">
+    <span class="active">🤍</span>
+    <span class="2">🤍</span>
+    <span class="3">🤍</span>
+    <span class="4">❤️</span>
+  </div>
+
+  <button onclick="location.href='./question.html'">One More Thing</button>
+</div>
+
+</body>
+</html>

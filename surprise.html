@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Surprise</title>
+
+<style>
+body{
+  margin:0;
+  height:100vh;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  background:linear-gradient(45deg,#ff2e93,#ff85c1);
+  font-family:Poppins,sans-serif;
+  color:white;
+}
+
+.card{
+  text-align:center;
+}
+
+button{
+  margin-top:20px;
+  padding:12px 24px;
+  border-radius:40px;
+  border:none;
+  background:white;
+  color:#ff2e93;
+  font-weight:bold;
+  cursor:pointer;
+}
+</style>
+</head>
+
+<body>
+
+<div class="card">
+  <h1>I’ve got a surprise for you</h1>
+  <p>February 14th ❤️</p>
+  <button onclick="addToCalendar()">Add to Calendar</button>
+</div>
+
+<script>
+function addToCalendar(){
+ const event=`BEGIN:VCALENDAR
+VERSION:2.0
+BEGIN:VEVENT
+SUMMARY:Valentine Surprise
+DTSTART:20260214T180000
+DTEND:20260214T210000
+END:VEVENT
+END:VCALENDAR`;
+
+ const blob=new Blob([event],{type:"text/calendar"});
+ const link=document.createElement("a");
+ link.href=URL.createObjectURL(blob);
+ link.download="valentine.ics";
+ link.click();
+}
+</script>
+
+</body>
+</html>
